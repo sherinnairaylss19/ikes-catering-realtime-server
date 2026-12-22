@@ -1,47 +1,24 @@
-# realtime-websocket-server
-Studi kasus pengembangan aplikasi perangkat lunak desktop cross-platform real-time menggunakan websocket server dengan pendekatan <b>3-Tier Architecture Pattern</b> (client-tier, application-tier, data-tier) dan <b>Layered Architecture Pattern</b> (presentation layer, business logic layer, data access layer, data source layer).
+# ikes-catering-realtime-server
 
-<h3>3-Tier Architecture Pattern + WebSocket Server</h3>
-<ol>
-  <li><b>Realtime Client-Tier (Java Swing)</b> https://github.com/fachrulpbm/realtime-client-tier-swing</li>
-    <ul>
-      <li><b>Presentation Layer</b> (MVC Pattern)</li>
-        <ul>
-          <li>model</li>
-          <li>view</li>
-          <li>controller</li>
-          <li>worker (background thread)</li>
-          <li>api</li>
-        </ul>
-    </ul>
-  <li><b>Realtime Application-Tier (PHP Native)</b> https://github.com/fachrulpbm/realtime-application-tier-php</li>
-    <ul>
-      <li><b>Business Logic Layer</b> (Service Layer Pattern)</li>
-        <ul>
-          <li>services</li>
-          <li>core/App</li>
-          <li>core/Controller</li>
-          <li>controllers</li>
-        </ul>
-      <li><b>Data Access Layer</b> (DAO Pattern)</li>
-        <ul>
-          <li>core/Model</li>
-          <li>models</li>
-          <li>config</li>
-        </ul>
-    </ul>
-  <li><b>Data-Tier (DBMS MySQL)</b> https://github.com/fachrulpbm/data-tier-mysql</li>
-    <ul>
-      <li><b>Data Source Layer</b></li>
-        <ul>
-          <li>Database Engine</li>
-        </ul>
-    </ul>
-  <li><b>Realtime Websocket Server (Node.js + WS)</b> https://github.com/fachrulpbm/realtime-websocket-server</li>
-</ol>
+Realtime WebSocket server berbasis Node.js (`ws`) untuk aplikasi kasir (Point of Sales) **Ike's Catering** pada Tugas Besar Pemrograman Berorientasi Objek. Server ini menyiarkan notifikasi perubahan data ke client Java Swing agar tampilan ter-update tanpa refresh.
 
----
-## Catatan Integrasi Lokal (Ike's Catering POS)
-- Port WebSocket: 3000 (ws://localhost:3000)
-- Endpoint notifikasi HTTP dari PHP: POST http://localhost:3000/notify
-- Diverifikasi untuk modul Kategori Paket, Paket, Pengguna, dan Laporan.
+> Kode dasar bersumber dari repositori dosen pengampu: [fachrulpbm/realtime-websocket-server](https://github.com/fachrulpbm/realtime-websocket-server).
+
+## Integrasi
+
+- **WebSocket URL:** `ws://localhost:3000`
+- **Endpoint notifikasi dari Application-Tier (PHP):** `POST http://localhost:3000/notify`
+- **Modul terkait:** Kategori Paket, Paket, Pengguna, dan Laporan
+
+## Repository Terkait
+
+- Client-Tier (Java Swing): [ikes-catering-client-swing](https://github.com/sherinnairaylss19/ikes-catering-client-swing)
+- Application-Tier (PHP Native): [ikes-catering-application-php](https://github.com/sherinnairaylss19/ikes-catering-application-php)
+- Data-Tier (MySQL): [ikes-catering-data-tier](https://github.com/sherinnairaylss19/ikes-catering-data-tier)
+
+## Menjalankan
+
+```bash
+cd C:\xampp\htdocs\ikes-catering-realtime-server
+npm install
+node server.js
