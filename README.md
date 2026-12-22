@@ -39,3 +39,9 @@ Studi kasus pengembangan aplikasi perangkat lunak desktop cross-platform real-ti
     </ul>
   <li><b>Realtime Websocket Server (Node.js + WS)</b> https://github.com/fachrulpbm/realtime-websocket-server</li>
 </ol>
+
+---
+## Catatan Integrasi Lokal (Ike's Catering POS)
+- Port WebSocket: 3000 (ws://localhost:3000)
+- Endpoint notifikasi HTTP dari PHP: POST http://localhost:3000/notify
+- Diverifikasi untuk modul Kategori Paket, Paket, Pengguna, dan Laporan.
